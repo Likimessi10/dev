@@ -1,5 +1,32 @@
-<html>
-    <head>
-        <p>helllooooo</p>
-    </head>
-</html>
+mkdir appdocker
+cd appdocker 
+
+code index.html 
+
+Dockerfile 
+
+FROM httpd:latest
+COPY index.html /usr/local/apache2/htdocs/
+
+Open Terminal 
+
+docker build -t demobook:v1 .
+
+docker images
+
+docker run -d --name demoapp -p 8080:80 demobook:v1
+
+Open localhost
+It shows text
+Then,
+
+docker login -u <your Docker Hub username>
+
+docker images
+
+Copy id 
+
+docker tag <imaged ID> <docker hub login>/demobook:v1
+
+
+docker push docker.io/<dockerhub login>/demobook:v1
